@@ -298,6 +298,19 @@ main,
   outline-offset: 3px;
 }
 
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+a.quote-button {
+  display: inline-block;
+  text-decoration: none;
+  line-height: normal;
+}
+
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

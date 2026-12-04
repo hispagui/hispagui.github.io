@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arm Lab — Loris De Vos</title>
+  <meta name="description" content="A robot arm simulator built on Lie groups, by Lolo" />
+  <script src="script.js"></script>
+  <script>applySavedTheme();</script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" sizes="64x64" href="fox_logo.png">
+  <link rel="icon" href="fox_logo.ico">
+  <style>
+    /* the simulator window */
+    .arm-frame {
+      display: block;
+      width: 100%;
+      height: 85vh;
+      min-height: 620px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--paper);
+    }
+    .arm-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    a.quote-button {
+      display: inline-block;
+      text-decoration: none;
+      line-height: normal;
+    }
+    @media (max-width: 600px) {
+      .arm-frame { height: 1250px; }   /* on phones the simulator stacks the 3D view above its controls */
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>Arm Lab</h1>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">☾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <p>
+        A robot arm simulator built on my own implementation of the Lie groups SO(3) and SE(3).
+        Drag the joints, or switch to <i>Target</i> and drag the red ghost tool: the arm solves its
+        inverse kinematics live. The <i>Math</i> tab shows the space Jacobian, its singular values
+        and the lift of the tool's orientation to S³; the <i>Program</i> tab computes the homotopy
+        class of the tool's path around the pillars.
+      </p>
+
+      <iframe class="arm-frame" src="RoboticProj/" title="Arm Lab robot arm simulator"
+              allow="fullscreen" loading="lazy"></iframe>
+
+      <div class="arm-links">
+        <a href="RoboticProj/" class="quote-button" target="_blank" rel="noopener">full screen ↗</a>
+        <a href="https://github.com/hispagui/RoboticProj" class="quote-button" target="_blank" rel="noopener">code</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="index.html">&larr; Back home</a></p>
+  </footer>
+
+  <script>
+    initThemeToggle();
+  </script>
+</body>
+</html>
